@@ -1,0 +1,8 @@
+services:
+  site:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Only reachable inside the VPS. The VPS's own nginx (HTTPS) forwards the domain to it.
+      # Port busy? Put SITE_PORT=8090 (any free number) in a file named .env next to this one.
+      - "127.0.0.1:${SITE_PORT:-8081}:80"

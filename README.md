@@ -8,7 +8,9 @@ website text in English and Hindi. The couple's names and the dates are real. Pa
 places and the WhatsApp number are still missing.
 
 ## Put it online
-Run `npm run build`, then upload the `dist` folder to any website host.
+With Docker on the VPS: see [DEPLOY.md](DEPLOY.md). Live address: https://shaadi.giantwavetech.com
+
+Without Docker: run `npm run build`, then upload the `dist` folder to any website host.
 
 ## Run it
     npm run dev
