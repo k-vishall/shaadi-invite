@@ -1,0 +1,58 @@
+/* Design 8: Family chat */
+.t-chat {
+  --rani: #a50f5a; --peach: #ffd9c2; --ink: #2a1426; --mine: #ffe58f;
+  --display: 'Hind', sans-serif; --body: 'Hind', sans-serif;
+  --btn: var(--rani); --card: #fff; --card-ink: var(--ink); --card-line: #fff; --field-line: #b98aa4; --on: var(--rani); --radius: 20px; --pin: var(--rani);
+  color: var(--ink);
+  /* Wallpaper of paisleys */
+  background: var(--peach) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' fill='none' stroke='%23e89a78' stroke-width='1.6'%3E%3Cpath d='M20 44c-16-14-6-36 10-34 14 2 16 18 6 22-8 3-12-6-6-9M20 44c10 2 24-4 26-18M78 96c-16-14-6-36 10-34 14 2 16 18 6 22-8 3-12-6-6-9M78 96c10 2 24-4 26-18'/%3E%3Ccircle cx='82' cy='26' r='5'/%3E%3Cpath d='M82 13v5M82 34v5M69 26h5M90 26h5M73 17l4 4M87 31l4 4M91 17l-4 4M77 31l-4 4'/%3E%3Ccircle cx='24' cy='84' r='3'/%3E%3C/svg%3E");
+  overflow: visible;
+
+  .chat-head { position: relative; z-index: 11; display: flex; align-items: center; gap: 12px; padding: 66px 16px 14px; background: var(--rani); color: #fff; }
+  .group-photo { flex: none; width: 62px; height: 62px; border-radius: 50%; background: #ffd15c; overflow: hidden; display: grid; place-items: center; }
+  .chat-head h1 { font-size: 1.35rem; font-weight: 700; }
+  .chat-head p { font-size: .95rem; line-height: 1.35; }
+  .pinned { position: sticky; top: 60px; z-index: 10; display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 8px 16px; background: #fff; border-bottom: 2px solid var(--rani); font-size: .98rem; line-height: 1.35; }
+  /* Fills the space behind the fixed buttons once the header has scrolled away */
+  .pinned::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 60px; background: var(--rani); }
+  @media (max-width: 340px) { .pinned { padding-inline: 10px; font-size: .86rem; } }
+  .pin-unit { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--rani); }
+
+  .thread { padding: 18px 12px 30px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-x: clip; }
+  .system { justify-self: center; padding: 4px 14px; border-radius: 10px; background: #fff; font-size: .92rem; }
+  .bubble { position: relative; width: fit-content; min-width: 130px; padding: 10px 12px 6px; background: #fff; border-radius: 4px 18px 18px; }
+  .bubble time { display: block; margin-top: 2px; text-align: right; font-size: .8rem; color: #6f5568; }
+  .bubble h3 { font-size: 1rem; font-weight: 700; }
+  .photo-bubble { width: min(88%, 380px); }
+  .photo { margin: -4px -6px 10px; padding: 14px 16px 0; background: #ffd15c; border-radius: 4px 14px 14px; }
+  .photo-names { text-align: center; font: 700 1.5rem/1.3 var(--display); color: var(--rani); }
+  .parents { font-size: .94rem; margin-top: 4px; }
+
+  .message { display: flex; align-items: flex-start; gap: 8px; max-width: 94%; }
+  .message.right { flex-direction: row-reverse; justify-self: end; }
+  .message.right .bubble { background: var(--mine); border-radius: 18px 4px 18px 18px; }
+  .face-dot { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 1.15rem; overflow: hidden; }
+  .face-dot svg { width: 36px; }
+  .event-card { margin: 8px -4px 2px; padding: 14px 14px 12px; border-radius: 14px; background: var(--c); line-height: 1.45; }
+  .event-card-art { width: 86px; float: right; margin: 0 0 4px 10px; }
+  .event-card h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.25; }
+  .event-card .btn { margin-top: 8px; }
+  .card-tikka { --c: #ffd3cc; } .card-haldi { --c: #ffe27a; } .card-mehndi { --c: #cdeac0; } .card-mandha { --c: #ffc9de; } .card-barat { --c: #c9defa; }
+
+  .wishes h2, .rsvp h2 { font-size: 1.7rem; font-weight: 700; }
+  .rsvp { background: var(--rani); color: #fff; }
+  .board { background: #fff; border: 0; border-radius: 20px; }
+  .empty { background: var(--peach); border-radius: 14px; }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .message .bubble { animation: chat-pop linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; transform-origin: 0 0; }
+      .message.right .bubble { transform-origin: 100% 0; }
+    }
+  }
+}
+
+@keyframes chat-pop { from { transform: scale(.7); opacity: 0; } }
+
+/* Around the page on wide screens */
+body:has(.t-chat) { background: #f3bfa1; }

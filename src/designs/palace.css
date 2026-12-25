@@ -1,0 +1,145 @@
+/* Design 1: Palace doors */
+.t-palace {
+  --maroon: #6e0b1a; --maroon-deep: #4a0611; --sindoor: #c8102e; --marigold: #f59e0b;
+  --gold: #e9b949; --cream: #fff4dc; --peacock: #0f6b5c; --ink: #3a0710;
+  --display: 'Yatra One', serif; --body: 'Mukta', sans-serif;
+  --btn: var(--sindoor); --btn-ink: var(--cream); --btn-line: var(--gold);
+  background: var(--maroon); color: var(--cream); padding-bottom: 62px;
+
+  h1, h2, h3 { font-weight: 400; }
+  h2 { font-size: 2rem; color: var(--gold); margin-bottom: 8px; }
+  section { padding: 56px 20px; text-align: center; }
+  .btn-gold { background: var(--gold); color: var(--ink); border-color: var(--cream); }
+  .btn-line { background: transparent; color: var(--maroon); border-color: var(--maroon); }
+
+  /* The palace doors guests open first */
+  .gate { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; }
+  .door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background-color: var(--sindoor);
+    background-image:
+      radial-gradient(circle, var(--gold) 0 4px, transparent 5px),
+      linear-gradient(var(--maroon) 2px, transparent 2px),
+      linear-gradient(90deg, var(--maroon) 2px, transparent 2px);
+    background-size: 64px 64px;
+    background-position: 0 0, 32px 32px, 32px 32px;
+    transition: transform 1.3s cubic-bezier(.7, 0, .25, 1);
+  }
+  .door.left { left: 0; border-right: 4px solid var(--gold); }
+  .door.right { right: 0; border-left: 4px solid var(--gold); }
+  .opening .door.left { transform: translateX(-101%); }
+  .opening .door.right { transform: translateX(101%); }
+  .seal {
+    position: relative;
+    width: min(86vw, 340px);
+    padding: 46px 22px 30px;
+    text-align: center;
+    background: var(--maroon);
+    border: 4px double var(--gold);
+    border-radius: 170px 170px 20px 20px;
+    transition: opacity .4s, transform .4s;
+  }
+  .seal svg { width: 64px; margin: 0 auto 10px; }
+  .gate-names { font: 400 2.1rem/1.3 var(--display); color: var(--gold); margin: 8px 0 22px; }
+  .gate-names span { display: block; font: 400 1rem var(--body); color: var(--cream); }
+  .opening .seal { opacity: 0; transform: scale(.85); }
+
+  .hero { text-align: center; padding: 0 20px 56px; scroll-margin-top: 0; }
+  .toran { display: flex; justify-content: space-between; margin: 0 -20px 4px; padding: 0 6px; border-top: 8px solid var(--peacock); height: 92px; }
+  .toran span { display: flex; flex-direction: column; align-items: center; transform-origin: top; animation: sway 3.5s ease-in-out infinite; }
+  .toran i { width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle, #ffd166 25%, var(--marigold) 60%, #e0660a); }
+  .toran b { width: 14px; height: 20px; background: var(--peacock); border-radius: 0 50% 50% 50%; rotate: 45deg; margin-top: -2px; }
+  .blessing { color: var(--gold); margin-bottom: 10px; }
+  h1 { font-size: clamp(3rem, 16vw, 4.4rem); color: var(--cream); line-height: 1.15; }
+  h1 span { display: block; text-shadow: 3px 3px 0 var(--sindoor); }
+  h1 small { display: block; font-size: 1.4rem; color: var(--gold); }
+  .arch {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 64px 8px 8px;
+    background: var(--cream);
+    border: 8px solid var(--gold);
+    border-bottom-width: 14px;
+    border-radius: 50% 50% 10px 10px / 38% 38% 10px 10px;
+    outline: 3px solid var(--sindoor);
+    outline-offset: -16px;
+  }
+  .heart { transform-origin: 155px 55px; animation: beat 1.4s ease-in-out infinite; }
+  .flame { transform-origin: 30px 33px; animation: flicker .9s ease-in-out infinite alternate; }
+  .hint { font-size: .9rem; color: var(--gold); margin-top: 8px; }
+  .invite { font-size: 1.2rem; margin: 26px auto 18px; max-width: 32ch; }
+  .parents { font-size: .98rem; opacity: .9; }
+
+  /* Events sit on a cream sheet, one arch per ceremony, in order */
+  .events { background: var(--cream); color: var(--ink); }
+  .events h2, .rsvp h2 { color: var(--sindoor); }
+  .events ol { list-style: none; display: grid; gap: 22px; margin-top: 26px; }
+  .event {
+    padding: 30px 18px 22px;
+    border: 3px solid var(--maroon);
+    border-radius: 150px 150px 18px 18px;
+    background: #fffaf0;
+  }
+  .event-haldi { background: #ffe58a; }
+  .event-mehndi { background: #dcefd0; }
+  .event-mandha { background: #ffdccf; }
+  .event-barat { background: var(--sindoor); color: var(--cream); border-color: var(--gold); }
+  .event-barat .btn-line { color: var(--cream); border-color: var(--cream); }
+  .event-art { width: 132px; margin: 0 auto 6px; }
+  .event h3 { font-size: 1.8rem; }
+  .event-about { max-width: 30ch; margin: 2px auto 12px; }
+  .event-when strong, .event-when span { display: block; }
+  .event-when strong { font-size: 1.2rem; }
+  .event .btn { margin-top: 14px; }
+
+  .countdown { background: var(--maroon-deep); padding-top: 34px; }
+  .procession { display: flex; justify-content: space-between; margin-bottom: 18px; }
+  .procession svg { width: 42%; }
+  .clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .clock div { padding: 10px 2px; background: var(--cream); color: var(--ink); border-radius: 40px 40px 8px 8px; border-bottom: 5px solid var(--gold); }
+  .clock b { display: block; font: 400 1.9rem/1.3 var(--display); color: var(--sindoor); font-variant-numeric: tabular-nums; }
+  .clock span { font-size: .8rem; }
+
+
+  .closing { text-align: center; padding: 40px 20px 30px; font: 400 1.5rem var(--display); color: var(--gold); }
+  .closing svg { width: 70px; margin: 0 auto 8px; }
+
+  nav {
+    position: fixed;
+    z-index: 20;
+    bottom: 0;
+    left: 50%;
+    translate: -50%;
+    width: min(100%, 480px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--maroon-deep);
+    border-top: 3px solid var(--gold);
+  }
+  nav button { border: 0; background: none; display: grid; place-items: center; min-height: 58px; color: var(--cream); text-decoration: none; font-weight: 600; font-size: .95rem; text-align: center; }
+
+  .petals { position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; }
+  .petals i { position: absolute; top: -20px; width: 13px; height: 17px; border-radius: 0 70% 40% 70%; opacity: 0; animation: fall 3s ease-in forwards; }
+
+  .rsvp { background: var(--cream); color: var(--ink); }
+  .rsvp .card { background: #fffaf0; }
+}
+
+@keyframes fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: .2; transform: translateY(105vh) translateX(30px) rotate(560deg); }
+}
+@keyframes sway { 50% { rotate: 3deg; } }
+@keyframes beat { 50% { transform: scale(1.18); } }
+@keyframes flicker { to { transform: scale(.85, 1.1); } }
+
+/* The bottom menu stays on screen, so leave room for it under the feedback box */
+.t-palace + .review { padding-bottom: 96px; }
+
+/* Around the page on wide screens */
+body:has(.t-palace) { background: #4a0611; }

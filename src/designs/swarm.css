@@ -1,0 +1,39 @@
+/* Design 12: Petal swarm */
+.t-swarm {
+  --deep: #06363b; --peacock: #0c5a5f; --gold: #ffc21a; --orange: #ff6b1a; --pink: #ff5a8a; --cream: #fff0c9;
+  --display: 'Modak', 'Baloo 2', sans-serif; --body: 'Baloo 2', sans-serif;
+  --btn: var(--gold); --btn-ink: #3a0710; --card: #fff; --card-ink: #06363b; --card-line: var(--gold); --field-line: #5d8f92; --on: #0c5a5f; --radius: 26px;
+  background: var(--deep); color: var(--cream); font-weight: 500;
+
+  h1, h2, h3 { font-weight: 400; }
+  .swarm-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(circle at 50% 38%, #0f6c70, var(--deep) 70%); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .caption { position: absolute; left: 0; right: 0; top: 69svh; padding: 0 24px; text-align: center; opacity: 0; transform: translateY(16px) scale(.96); transition: opacity .3s, transform .5s cubic-bezier(.2, 1.4, .4, 1); }
+  .caption.on { opacity: 1; transform: none; }
+  .caption h1, .caption h2 { font-size: clamp(2rem, 9.4vw, 3.4rem); line-height: 1.12; color: var(--gold); text-wrap: balance; }
+  .caption .swarm-start { font-size: clamp(1.7rem, 7.6vw, 2.8rem); }
+  .caption p { max-width: 34ch; margin: 4px auto 0; font-size: 1.1rem; line-height: 1.4; }
+
+  /* Already written in petals. Kept for screen readers. */
+  .caption .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sources { position: absolute; visibility: hidden; width: 100%; height: 100%; }
+  .sources svg { position: absolute; top: 12svh; left: 50%; width: auto; height: 52svh; max-width: 88vw; translate: -50%; opacity: 0; }
+  .sources.plain { visibility: visible; }
+  .sources[data-now='1'] svg:nth-child(1), .sources[data-now='2'] svg:nth-child(2), .sources[data-now='5'] svg:nth-child(3), .sources[data-now='6'] svg:nth-child(4), .sources[data-now='7'] svg:nth-child(5), .sources[data-now='8'] svg:nth-child(6), .sources[data-now='9'] svg:nth-child(7), .sources[data-now='3'] svg:nth-child(8), .sources[data-now='10'] svg:nth-child(8) { opacity: 1; }
+
+  .swarm-plan, .swarm-count { padding: 60px 20px; text-align: center; }
+  .swarm-plan h2, .swarm-count h2, .wishes h2, .rsvp h2 { font-size: 2.4rem; line-height: 1.15; }
+  .swarm-plan { background: var(--gold); color: #3a0710; }
+  .swarm-plan ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 34px 20px; max-width: 1100px; margin: 26px auto 0; }
+  .swarm-plan li > svg { width: 120px; margin: 0 auto; }
+  .swarm-plan h3 { font-size: 2rem; }
+  .clock { display: flex; justify-content: center; gap: clamp(12px, 5vw, 40px); margin-top: 12px; }
+  .clock b { display: block; font: 400 clamp(2.6rem, 13vw, 5rem)/1.1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+  .clock div:nth-child(2) b { color: var(--pink); } .clock div:nth-child(3) b { color: var(--orange); } .clock div:nth-child(4) b { color: var(--cream); }
+  .wishes { background: var(--orange); color: #3a0710; }
+  .board { background: var(--peacock); border: 0; border-radius: 26px; }
+  .rsvp { background: var(--peacock); }
+}
+
+/* Around the page on wide screens */
+body:has(.t-swarm) { background: #06363b; }

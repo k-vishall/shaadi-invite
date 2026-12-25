@@ -1,0 +1,91 @@
+/* Design 13: Baraat journey */
+.t-journey {
+  --display: 'Ranga', 'Khand', sans-serif; --body: 'Khand', sans-serif;
+  --btn: #d3122e; --card: #fff; --card-ink: #3a0710; --card-line: #3a0710; --field-line: #b58a8f; --on: #d3122e; --radius: 6px;
+  background: #35207a; color: #fff3d6; font-weight: 500; font-size: 1.2rem; line-height: 1.4;
+  --stop: min(100vw, 600px); --ground: 20svh;
+
+  .ride { height: 900svh; }
+  .ride-stage { position: sticky; top: 0; height: 100svh; min-height: 540px; overflow: hidden; background: linear-gradient(var(--sky, #62bfe8), var(--low, #ffe3a3) 82%); }
+  .stars { position: absolute; inset: 0 0 40%; opacity: var(--night, 0); background: radial-gradient(#fff 1.4px, transparent 2px) 0 0 / 74px 67px, radial-gradient(#ffe07a 1.2px, transparent 2px) 31px 23px / 97px 83px; }
+  .sun, .moon { position: absolute; width: 90px; height: 90px; border-radius: 50%; }
+  .sun { left: calc(6% + var(--day, 0) * 120%); top: calc(16svh + var(--day, 0) * var(--day, 0) * 90svh); background: #ffd23f; box-shadow: 0 0 0 14px #ffd23f55, 0 0 0 30px #ffd23f2e; }
+  .moon { right: 9%; top: calc(66svh - var(--night, 0) * 37svh); width: 64px; height: 64px; opacity: var(--night, 0); box-shadow: inset -16px 7px 0 #fff3d6; }
+
+  .layer { position: absolute; left: 0; display: flex; will-change: transform; }
+  .far { bottom: calc(var(--ground) - 2px); transform: translateX(var(--far, 0)); color: color-mix(in srgb, var(--sky, #62bfe8) 62%, #6b2a63); }
+  .far svg { flex: none; width: max(900px, 110vw); height: 34svh; margin-right: -1px; }
+  .mid { bottom: calc(var(--ground) - 2px); transform: translateX(var(--mid, 0)); filter: brightness(calc(1 - var(--night, 0) * .5)); }
+  .mid svg { flex: none; width: 800px; height: 27svh; margin-right: -1px; }
+  .lit { opacity: var(--night, 0); }
+  .near { bottom: -3svh; gap: 130vw; padding-left: 120vw; transform: translateX(var(--near, 0)); }
+  .near i { flex: none; width: 150px; height: 13svh; background: radial-gradient(circle at 50% 50%, #ffc21a 0 22%, #f07c1d 24% 44%, transparent 46%) 0 0 / 34px 34px, #0b5a37; border-radius: 60% 60% 0 0; }
+
+  .road { position: absolute; inset: 0 auto 0 0; display: flex; width: max-content; transform: translateX(var(--x, 0)); will-change: transform; }
+  .road::before { content: ''; position: absolute; inset: auto 0 0; height: var(--ground); background: repeating-linear-gradient(90deg, #3a0710 0 34px, #ffc21a 34px 68px) 0 0 / 100% 10px no-repeat, repeating-linear-gradient(90deg, transparent 0 60px, #ffffff55 60px 120px) 0 62% / 100% 5px no-repeat, #7b4a63; }
+  .stop { position: relative; flex: none; width: var(--stop); }
+  .stop-start { width: max(100vw, var(--stop)); padding: 13svh 20px 0; text-align: center; color: #3a0710; }
+  .stop-start h1 { font-size: clamp(3.4rem, 17vw, 8rem); line-height: .92; margin: 6px 0; }
+  .stop-start h1 span, .stop-start h1 small { display: block; }
+  .stop-start h1 small, .end-text small { font-size: .5em; color: #c8102e; }
+  .start-line { font-size: 1.5rem; line-height: 1.2; }
+  .start-date { font-weight: 700; font-size: 1.7rem; line-height: 1.3; }
+
+  .tent { position: absolute; left: 5%; right: 5%; top: 11svh; bottom: calc(var(--ground) - 3px); }
+  .tent-roof { position: relative; z-index: 1; height: 9svh; margin: 0 -8px; background: repeating-linear-gradient(90deg, var(--a) 0 30px, var(--b) 30px 60px); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+  .tent-cloth { height: 100%; margin-top: -1px; max-height: calc(100% - 9svh); padding: 14px 18px 0; background: linear-gradient(#0003, transparent 26px), repeating-linear-gradient(90deg, transparent 0 44px, #00000014 44px 48px), var(--cloth); color: var(--ink); text-align: center; border-inline: 9px solid var(--a); }
+  .tent h2 { font-size: clamp(3.4rem, 16vw, 5rem); line-height: 1; }
+  .tent-cloth p { font-size: 1.3rem; line-height: 1.3; }
+  .tent-cloth .tent-date { font-weight: 700; font-size: 1.9rem; line-height: 1.25; }
+  .tent svg { width: min(66%, 26svh); margin: 1.5svh auto 0; }
+  @media (max-height: 700px) {
+    .tent h2 { font-size: 3rem; }
+    .tent-cloth p { font-size: 1.15rem; }
+    .tent-cloth .tent-date { font-size: 1.5rem; }
+    .tent svg { width: min(40%, 15svh); margin-top: 0; }
+  }
+  .lamp { position: absolute; right: -9px; bottom: var(--ground); width: 7px; height: 40svh; background: #3a0710; }
+  .lamp::before { content: ''; position: absolute; top: -26px; left: -11px; width: 29px; height: 34px; border-radius: 45% 45% 30% 30%; background: color-mix(in srgb, #ffe07a calc(var(--night, 0) * 100%), #cfc6d8); box-shadow: 0 0 calc(var(--night, 0) * 46px) calc(var(--night, 0) * 16px) #ffd23f88; border: 3px solid #3a0710; }
+
+  .stop-end { width: max(100vw, var(--stop)); }
+  .end-text { position: absolute; inset: 11svh 16px auto; text-align: center; }
+  .end-text h2 { font-size: clamp(2.6rem, 12vw, 5.4rem); line-height: 1.02; color: #ffc21a; }
+  .end-text small { font-size: .7em; color: #ff8fbb; }
+  .end-text p { font-size: 1.5rem; line-height: 1.3; }
+  .bride-wait { position: absolute; right: max(3%, calc(50% - 250px)); bottom: calc(var(--ground) - 7svh); width: min(36vw, 170px); }
+  .bride-wait::before, .bride-wait::after { content: ''; position: absolute; top: 40px; bottom: 0; width: 8px; left: 2px; background: repeating-linear-gradient(-40deg, #0e7c6b 0 10px, #ffc21a 10px 20px); }
+  .bride-wait::after { left: auto; right: 2px; }
+  .bride { width: 78%; margin: 6px auto 0; }
+
+  .procession { position: absolute; left: 0; right: 0; bottom: calc(var(--ground) - 11svh); display: flex; justify-content: center; align-items: flex-end; transition: translate 1s ease-in-out; }
+  .horse { flex: none; width: min(50vw, 250px, 34svh); transform: translateY(calc(var(--hop, 0) * -5px)); }
+  .dancer { flex: none; width: min(17vw, 84px, 11.5svh); margin-inline: -4px; transform: translateY(calc(var(--hop, 0) * -10px)); }
+  .dancer.late { transform: translateY(calc((1 - var(--hop, 0)) * -10px)); }
+  .leg { transform: rotate(calc(var(--walk, 0) * 17deg)); }
+  .leg-b { transform: rotate(calc(var(--walk, 0) * -17deg)); }
+  .arm { transform: rotate(calc(var(--walk, 0) * 14deg)); }
+  .arm-b { transform: rotate(calc(var(--walk, 0) * -14deg)); }
+  .arrived .procession { translate: max(-24vw, -200px); }
+
+  .fireworks svg { position: absolute; width: min(38vw, 260px); left: calc(-6% + var(--n) * 19%); top: calc(4svh + (var(--n) * 13svh)); opacity: 0; scale: .1; }
+  .fireworks svg:nth-child(even) { top: calc(34svh - var(--n) * 5svh); }
+  .arrived .fireworks svg { animation: journey-burst 2.4s calc(var(--n) * .37s) infinite; }
+
+  .journey-plan, .journey-count { padding: 60px 20px; text-align: center; }
+  .journey-plan h2, .journey-count h2, .wishes h2, .rsvp h2 { font-size: 3rem; line-height: 1.05; margin-bottom: 8px; }
+  .journey-plan { background: #ffd23f; color: #3a0710; }
+  .journey-plan table { width: min(100%, 520px); margin: 22px auto 0; border-collapse: collapse; text-align: left; }
+  .journey-plan th, .journey-plan td { padding: 12px 6px; border-top: 3px solid #3a0710; vertical-align: top; }
+  .journey-plan th { font: 700 2.1rem/1.1 var(--display); color: #a30f25; }
+  .journey-plan td { width: 54%; }
+  .clock { display: flex; justify-content: center; gap: 10px; }
+  .clock div { width: 76px; padding: 10px 0; background: #ec2a7b; border-radius: 6px 6px 30px 30px; }
+  .clock b { display: block; font: 700 2.5rem/1 var(--body); font-variant-numeric: tabular-nums; }
+  .wishes { background: #0e7c6b; }
+  .rsvp { background: #ff8a1f; color: #3a0710; }
+}
+
+@keyframes journey-burst { 0% { scale: .1; opacity: 1; } 55% { scale: 1; opacity: 1; } 100% { scale: 1.12; opacity: 0; } }
+
+/* Around the page on wide screens */
+body:has(.t-journey) { background: #35207a; }

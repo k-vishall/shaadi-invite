@@ -1,0 +1,112 @@
+/* Shared by every design. Each design sets the variables in its own file. */
+:root {
+  --display: 'Yatra One', serif;
+  --body: 'Mukta', sans-serif;
+  --btn: #7a0c1e;
+  --btn-ink: #fff;
+  --btn-line: transparent;
+  --card: #fff4dc;
+  --card-ink: #2b0a10;
+  --card-line: #e9b949;
+  --field-line: #a87b4c;
+  --on: #7a0c1e;
+  --on-ink: #fff;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.05rem/1.55 'Mukta', sans-serif; -webkit-tap-highlight-color: transparent; }
+svg { display: block; width: 100%; height: auto; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+ol, ul { list-style: none; }
+:focus-visible { outline: 3px solid #1d6fff; outline-offset: 3px; }
+
+.design { position: relative; max-width: 480px; min-height: 100svh; margin: 0 auto; overflow: clip; font-family: var(--body); }
+.design h1, .design h2, .design h3 { font-family: var(--display); line-height: 1.2; }
+
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 2px solid var(--btn-line);
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:active { transform: scale(.97); }
+
+/* Always on top: back to the main page, and the language switch */
+.back, .lang {
+  position: fixed;
+  z-index: 60;
+  top: max(10px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #1c1316;
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff;
+}
+.back { left: max(10px, calc(50vw - 230px)); padding: 3px 14px; font: 600 .95rem 'Mukta', sans-serif; text-decoration: none; }
+.lang { right: max(10px, calc(50vw - 230px)); }
+.lang button { min-width: 44px; min-height: 36px; border: 0; border-radius: 999px; background: none; font: 600 .95rem 'Mukta', sans-serif; }
+.lang button[aria-pressed='true'] { background: #fff; color: #1c1316; }
+
+/* Forms */
+.wishes, .rsvp { padding: 56px 20px; text-align: center; }
+.card { display: grid; gap: 14px; margin-top: 18px; padding: 20px 16px; background: var(--card); color: var(--card-ink); border: 3px solid var(--card-line); border-radius: var(--radius); text-align: left; }
+.card label:not(.chip) { display: grid; gap: 4px; font-weight: 600; }
+.card input:not([type='checkbox']), .card textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--field-line); border-radius: min(10px, var(--radius)); background: #fff; color: #1c1316; font-weight: 400; resize: vertical; }
+.status { min-height: 1.4em; text-align: center; font-weight: 600; }
+.status.error { color: #b00020; }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choice button { min-height: 48px; border: 2px solid var(--on); border-radius: min(10px, var(--radius)); background: none; font-weight: 600; }
+.choice button[aria-pressed='true'] { background: var(--on); color: var(--on-ink); }
+.stepper { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.stepper span { margin-right: auto; }
+.stepper button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--on); background: none; font-size: 1.4rem; line-height: 1; }
+.stepper output { min-width: 2ch; text-align: center; }
+fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+legend { font-weight: 600; margin-bottom: 6px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; }
+.chip span { display: block; padding: 8px 16px; border: 2px solid var(--field-line); border-radius: 999px; }
+.chip input:checked + span { background: var(--on); border-color: var(--on); color: var(--on-ink); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid #1d6fff; outline-offset: 2px; }
+
+/* The pin board */
+.board { margin-top: 18px; padding: 26px 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 14px; background: #b9793f radial-gradient(#8f5726 1.5px, transparent 2px) 0 0 / 13px 13px; border: 8px solid #6b3a14; border-radius: 10px; color: #2b0a10; }
+.empty { grid-column: 1 / -1; background: #fff; padding: 16px; border-radius: 4px; }
+.note { position: relative; padding: 22px 12px 8px; box-shadow: 2px 5px 8px #0005; text-align: left; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 10px; }
+.note::before { content: ''; position: absolute; top: 6px; left: 50%; translate: -50%; width: 13px; height: 13px; border-radius: 50%; background: var(--pin, #c8102e); box-shadow: 1px 2px 2px #0006; }
+.note p { white-space: pre-wrap; }
+.note footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.note footer span { font-weight: 600; }
+.note button { border: 0; background: none; font-size: .8rem; text-decoration: underline; min-height: 32px; }
+.small { font-size: .88rem; margin-top: 10px; }
+
+/* Family feedback, shown after every design */
+.review { max-width: 480px; margin: 0 auto; padding: 36px 20px max(36px, env(safe-area-inset-bottom)); background: #fff; color: #1c1316; text-align: center; display: grid; gap: 14px; }
+.review h2 { font: 400 1.6rem/1.3 'Yatra One', serif; }
+.review .btn { background: #0b6b4b; color: #fff; }
+.review nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.review nav a { display: grid; place-items: center; min-height: 48px; border: 2px solid #1c1316; border-radius: 10px; color: inherit; font-weight: 600; text-decoration: none; line-height: 1.2; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+
+/* Moving designs fill the whole screen, also on a laptop */
+.design.wide { max-width: none; }
+.wide .wishes > *, .wide .rsvp > * { max-width: 440px; margin-inline: auto; }
+.player { position: absolute; z-index: 50; right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 8px; }
+.player button { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #fff; border-radius: 50%; background: #1c1316; color: #fff; }
+.player svg { width: 22px; }
+.wide + .review { max-width: none; grid-template-columns: minmax(0, 440px); justify-content: center; }

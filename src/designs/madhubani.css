@@ -1,0 +1,53 @@
+/* Design 6: Madhubani wall */
+.t-madhubani {
+  --line: #1b1a2e; --wall: #f3cf7a; --red: var(--wall); --green: var(--wall); --yellow: var(--wall); --blue: var(--wall); --pink: var(--wall); --skin: var(--wall);
+  --p-red: #c5281c; --p-green: #2c7a4b; --p-yellow: #f6a50f; --p-blue: #2a6fa8; --p-pink: #dd3f73;
+  --display: 'Jaini', serif; --body: 'Kalam', cursive;
+  --d-ink: var(--line); --d-red: var(--p-red); --d-maroon: #7d1b3a; --d-gold: var(--p-yellow); --d-green: var(--p-green);
+  --fish-a: var(--p-red); --fish-b: var(--p-yellow);
+  --btn: var(--p-red); --card: #fff3cf; --card-ink: var(--line); --card-line: var(--line); --field-line: #7a6330; --on: var(--p-green); --radius: 2px; --pin: var(--p-blue);
+  /* Rows of ink triangles, the border of every Madhubani painting */
+  --tri: conic-gradient(from 135deg at 50% 0, var(--line) 90deg, transparent 0) 0 0 / 16px 9px;
+  background: var(--wall); color: var(--line); text-align: center;
+
+  &.coloured { --red: var(--p-red); --green: var(--p-green); --yellow: var(--p-yellow); --blue: #6db3d6; --pink: var(--p-pink); --skin: #e9a05c; }
+
+  h1, h2, h3 { font-weight: 400; }
+  h2 { font-size: 3rem; line-height: 1; }
+  section { padding: 50px 18px; }
+
+  .wall { padding: 64px 12px 16px; }
+  h1 { font-size: clamp(3.1rem, 15.5vw, 4.4rem); line-height: 1; }
+  h1 small { font-size: 1.6rem; }
+  .painting { display: block; width: 100%; margin-top: 10px; padding: 20px 16px; border: 3px solid var(--line); outline: 2px solid var(--line); outline-offset: -20px; background: var(--tri), var(--tri), var(--wall); background-repeat: repeat-x; background-position: 0 3px, 0 calc(100% - 3px), 0 0; }
+  .painting path, .painting circle { transition: fill .9s ease, stroke .9s ease; }
+  .paint-hint { margin-top: 10px; font-weight: 700; font-size: 1.1rem; }
+
+  .mb-invite { background: var(--p-red); color: #fff3cf; font-size: 1.25rem; border-block: 4px solid var(--line); }
+  .parents { font-size: 1.05rem; margin-top: 10px; }
+
+  .murals ol { margin: 22px -18px 0; border-top: 3px solid var(--line); }
+  .mural { display: grid; grid-template-columns: 38% 1fr; border-bottom: 3px solid var(--line); text-align: left; }
+  .mural:nth-child(even) { grid-template-columns: 1fr 38%; }
+  .mural:nth-child(even) .mural-art { order: 2; border-right: 0; border-left: 3px solid var(--line); }
+  .mural-art { display: grid; place-items: center; padding: 26px 12px; border-right: 3px solid var(--line); background: repeating-linear-gradient(45deg, #1b1a2e33 0 1.5px, transparent 1.5px 8px), repeating-linear-gradient(-45deg, #1b1a2e33 0 1.5px, transparent 1.5px 8px), var(--m); }
+  .mural-text { padding: 20px 16px; background: var(--tri) 0 3px repeat-x; }
+  .mural-tikka { --m: #f08a7b; } .mural-haldi { --m: #f7b52e; } .mural-mehndi { --m: #7fbf8c; } .mural-mandha { --m: #f3a0bb; } .mural-barat { --m: #7fbbe0; }
+  .mural h3 { font-size: 2.6rem; line-height: 1; }
+  .mural-when { margin: 6px 0; font-weight: 700; }
+  .mural .btn { margin-top: 10px; }
+
+  .pond { background: #6db3d6; border-block: 4px solid var(--line); }
+  .fish-row { display: flex; gap: 14px; margin-bottom: 18px; }
+  .fish-row svg:nth-child(2) { translate: 0 10px; }
+  .clock { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; border: 3px solid var(--line); background: #fff3cf; }
+  .clock div + div { border-left: 3px solid var(--line); }
+  .clock b { display: block; font: 400 3rem/1.05 var(--display); padding-top: 6px; font-variant-numeric: tabular-nums; }
+  .clock span { font-size: .95rem; }
+
+  .board { background: var(--p-green); border: 3px solid var(--line); border-radius: 0; }
+  .rsvp { background: var(--p-yellow); border-top: 4px solid var(--line); }
+}
+
+/* Around the page on wide screens */
+body:has(.t-madhubani) { background: #d9b259; }

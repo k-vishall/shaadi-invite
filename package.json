@@ -1,0 +1,40 @@
+{
+  "name": "shaadi-invite",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "@fontsource/amita": "^6.0.0",
+    "@fontsource/baloo-2": "^6.0.0",
+    "@fontsource/eczar": "^6.0.0",
+    "@fontsource/fira-code": "^6.0.0",
+    "@fontsource/gotu": "^6.0.0",
+    "@fontsource/hind": "^6.0.0",
+    "@fontsource/jaini": "^6.0.0",
+    "@fontsource/kalam": "^6.0.0",
+    "@fontsource/khand": "^6.0.0",
+    "@fontsource/laila": "^6.0.0",
+    "@fontsource/modak": "^6.0.0",
+    "@fontsource/mukta": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
+    "@fontsource/ranga": "^6.0.0",
+    "@fontsource/rozha-one": "^6.0.0",
+    "@fontsource/tiro-devanagari-hindi": "^6.0.0",
+    "@fontsource/yatra-one": "^6.0.0",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

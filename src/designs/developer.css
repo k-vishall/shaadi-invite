@@ -1,0 +1,78 @@
+/* Design 14: Developer version */
+.t-dev {
+  --plum: #2b0d36; --plum-2: #41164f; --haldi: #ffc61a; --sindoor: #ff4b33; --mint: #7be0c3; --pink: #ff7eb6; --milk: #fbe9d0;
+  --display: 'Poppins', sans-serif; --body: 'Poppins', sans-serif; --code: 'Fira Code', 'Poppins', monospace;
+  --btn: var(--sindoor); --btn-ink: #2b0d36; --card: var(--plum-2); --card-ink: var(--milk); --card-line: #7a3f8b; --field-line: #7a3f8b; --on: var(--haldi); --on-ink: #2b0d36; --radius: 12px;
+  background: var(--plum); color: var(--milk); font-weight: 500;
+
+  h1, h2, h3 { font-weight: 900; }
+  .dev-stage { position: relative; height: 100svh; min-height: 600px; overflow: hidden; padding: 74px 12px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; perspective: 900px; background: radial-gradient(circle at 50% 110%, #8a2350, transparent 60%), var(--plum); }
+  .dev-title { font-size: clamp(1.45rem, 6.4vw, 2.6rem); text-align: center; text-wrap: balance; }
+  .window { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 760px; min-height: 0; overflow: hidden; border: 2px solid #7a3f8b; border-radius: 12px; background: #1f0828; transform-origin: 50% 100%; }
+  .tabbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 14px; background: var(--plum-2); font: 400 .9rem/1.4 var(--code); }
+  .run { padding: 5px 12px; border-radius: 6px; background: var(--haldi); color: #2b0d36; font: 900 .85rem/1.4 var(--body); }
+  pre { padding: 16px 12px; font: 400 clamp(.78rem, 3.55vw, 1.12rem)/1.75 var(--code); font-variant-ligatures: none; white-space: pre-wrap; }
+  .code-line { min-height: 1.75em; }
+  .ch { opacity: 0; }
+  .ch.typed { opacity: 1; }
+  .ch.cursor { box-shadow: .62em 0 0 -1px var(--haldi); }
+  .k { color: var(--pink); } .s { color: var(--haldi); } .f { color: var(--mint); } .c { color: #c79bd3; }
+  .terminal { position: absolute; inset: auto 0 0; padding: 14px 14px 18px; background: #12031a; border-top: 2px solid #7a3f8b; font: 400 clamp(.82rem, 3.6vw, 1.05rem)/1.8 var(--code); }
+  .log b { color: var(--mint); } .log.warn, .log.warn b { color: var(--haldi); }
+  .bar { height: 14px; margin-top: 10px; border-radius: 7px; background: #41164f; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--haldi); transform-origin: left; }
+
+  .flood { position: absolute; inset: 0; visibility: hidden; display: flex; flex-direction: column; align-items: center; padding: 74px 14px 0; background: var(--haldi); color: #2b0d36; }
+  .merge { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .mark { font: 700 1rem/1.7 var(--code); color: #a1240f; transform-origin: 50% 50%; }
+  .side { display: flex; font-weight: 900; font-size: min(17.5vw, 13svh); line-height: 1.12; letter-spacing: -.03em; }
+  .letter { display: inline-block; }
+  .side-bride { color: #c4164f; }
+  .middle { display: grid; place-items: center; }
+  .middle > * { grid-area: 1 / 1; }
+  .weds-mark { padding: 0 .6em; background: #2b0d36; color: var(--haldi); font-weight: 900; font-size: min(10vw, 7svh); line-height: 1.35; }
+  &:lang(hi) .weds-mark { margin: .15em 0 .5em; }
+  .flood-date { margin-top: 1svh; font-weight: 900; font-size: min(7.4vw, 2.4rem); }
+  .flood .pair { width: min(96vw, 46svh); margin-top: auto; margin-bottom: -2svh; }
+  .again { margin-top: 1.5svh; }
+
+  .branches { padding: 70px 12px 0; text-align: center; }
+  .branches h2, .dev-count h2, .wishes h2, .rsvp h2 { font-size: clamp(1.9rem, 8vw, 3rem); line-height: 1.15; margin-bottom: 8px; text-wrap: balance; }
+  .graph { position: relative; max-width: 720px; margin: 34px auto 0; padding-bottom: 60px; }
+  .heads { display: flex; justify-content: space-between; margin-inline: -2px; }
+  .heads div { width: 84px; font-weight: 900; }
+  .heads svg { width: 64px; height: 64px; margin: 0 auto 4px; border-radius: 50%; background: var(--haldi); padding-top: 6px; }
+  .heads div:last-child svg { background: var(--pink); }
+  .lines { position: absolute; left: 0; right: 0; top: 96px; height: calc(100% - 96px); overflow: visible; clip-path: inset(0 -20px calc(100% - var(--reached, 0) * 100%) -20px); }
+  .lines path { fill: none; stroke-width: 7; vector-effect: non-scaling-stroke; }
+  .graph ol { position: relative; padding-top: 24px; }
+  .commit { position: relative; padding: 0 19%; margin-bottom: 44px; }
+  .commit i { position: absolute; top: 46%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; border: 6px solid var(--haldi); background: var(--plum); scale: 0; transition: scale .4s .1s cubic-bezier(.3, 2, .5, 1); }
+  .commit .dot-a { left: 9%; } .commit .dot-b { right: 9%; border-color: var(--pink); }
+  .commit.on i { scale: 1; }
+  .commit-card { padding: 16px 14px; border-radius: 12px; background: var(--milk); color: #2b0d36; opacity: 0; transform: translateX(calc(var(--side, 0) * 70px)) rotate(calc(var(--side, 0) * 7deg)) scale(.86); transition: opacity .3s, transform .6s cubic-bezier(.2, 1.5, .4, 1); }
+  .commit.on .commit-card { opacity: 1; transform: none; }
+  .commit-card code { display: block; font: 700 clamp(.68rem, 2.9vw, .95rem)/1.4 var(--code); color: #a1240f; }
+  .commit-card svg { width: 96px; margin: 10px auto 4px; }
+  .commit-card h3 { font-size: 1.9rem; }
+  .commit:nth-child(2) .commit-card { background: var(--haldi); }
+  .commit:nth-child(3) .commit-card { background: var(--mint); }
+  .commit:nth-child(4) .commit-card { background: #ffb38a; }
+  .commit-last .commit-card { background: var(--pink); }
+  .merged { padding: 0 6%; margin: 110px 0 0; }
+  .merged .commit-card { background: var(--sindoor); }
+  .merged code { color: #2b0d36; }
+
+  .dev-count { padding: 64px 16px; text-align: center; background: var(--haldi); color: #2b0d36; }
+  .clock { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .clock div { flex: 0 1 110px; }
+  .clock b { display: block; padding: 10px 0; border-radius: 10px; background: #2b0d36; color: var(--haldi); font: 700 clamp(1.9rem, 9vw, 3rem)/1.2 var(--code); }
+  .clock span { font-size: .85rem; }
+  .board { background: #1f0828; border: 2px solid #7a3f8b; border-radius: 12px; }
+  .status.error { color: #ffb3a6; }
+  .rsvp { background: var(--plum-2); }
+  .rsvp .card { background: var(--plum); }
+}
+
+/* Around the page on wide screens */
+body:has(.t-dev) { background: #2b0d36; }
