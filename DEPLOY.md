@@ -23,23 +23,22 @@ curl -I http://127.0.0.1:8081
 
 The last command must say `200 OK`.
 
-If it says the port is busy, pick another number: `echo "SITE_PORT=8090" > .env`, start again,
-and use the same number in the nginx file below.
+If it says the port is busy, pick another number: `echo "SITE_PORT=8090" > .env`, start again.
+The script below finds the number by itself.
 
 If the repo is private, clone it with a read-only deploy key or token.
 
 ## 2. One time: domain and HTTPS
 
-In your DNS, `shaadi.giantwavetech.com` needs an **A record** with the VPS IP address. Then:
+In your DNS, `shaadi.giantwavetech.com` needs an **A record** with the VPS IP address. nginx and
+certbot must be installed on the VPS. Then:
 
 ```bash
-sudo cp deploy/vps-nginx.conf /etc/nginx/sites-available/shaadi.giantwavetech.com
-sudo ln -s /etc/nginx/sites-available/shaadi.giantwavetech.com /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d shaadi.giantwavetech.com
+sudo bash deploy/setup-domain.sh
 ```
 
-Do not copy the nginx file again after certbot, because that removes the HTTPS part.
+It puts the nginx file in place, checks it, reloads nginx and gets the HTTPS certificate. If something
+is wrong it stops and says why. It is safe to run again.
 
 ## 3. Every update
 
